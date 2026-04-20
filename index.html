@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RootsID â Jamaica Identity Recovery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:  #006b3c;
+      --green-light: #e6f4ed;
+      --gold:   #f4b942;
+      --dark:   #0f1923;
+      --mid:    #2c3e50;
+      --muted:  #64748b;
+      --border: #e2e8f0;
+      --white:  #ffffff;
+      --bg:     #f8fafb;
+    }
+
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--dark); line-height: 1.6; }
+
+    /* ââ Nav ââ */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--dark); border-bottom: 3px solid var(--gold);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem; height: 64px;
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 10px; text-decoration: none;
+    }
+    .nav-logo {
+      width: 36px; height: 36px; background: var(--gold); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 16px; color: var(--dark);
+    }
+    .nav-name { color: var(--white); font-weight: 700; font-size: 1.15rem; }
+    .nav-name span { color: var(--gold); }
+    .nav-links { display: flex; gap: 0; }
+    .nav-links a {
+      color: #94a3b8; text-decoration: none; font-size: 0.9rem; font-weight: 500;
+      padding: 0 1rem; height: 64px; display: flex; align-items: center;
+      border-bottom: 3px solid transparent; margin-bottom: -3px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--white); border-color: var(--gold); }
+    .nav-cta {
+      background: var(--gold); color: var(--dark) !important; border-radius: 6px;
+      padding: 0 1.2rem !important; margin-left: 1rem; font-weight: 600 !important;
+      border-bottom: 3px solid transparent !important;
+    }
+    .nav-cta:hover { background: #e0a832; }
+
+    /* ââ Hero ââ */
+    .hero {
+      background: linear-gradient(135deg, var(--dark) 0%, #1a3a2a 60%, #0d2b1f 100%);
+      color: var(--white); padding: 6rem 2rem 5rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; top: 0; right: 0; bottom: 0;
+      width: 45%; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }.hero-inner { max-width: 780px; margin: 0 auto; position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(244,185,66,0.15); border: 1px solid rgba(244,185,66,0.4);
+      color: var(--gold); border-radius: 100px; padding: 6px 14px;
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero-badge::before { content: 'â'; font-size: 0.6rem; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; line-height: 1.15; margin-bottom: 1.25rem; }
+    h1 span { color: var(--gold); }
+    .hero-sub { font-size: 1.15rem; color: #94a3b8; max-width: 600px; margin-bottom: 2.5rem; line-height: 1.7; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold); color: var(--dark); font-weight: 700; font-size: 0.95rem;
+      padding: 0.8rem 1.8rem; border-radius: 8px; text-decoration: none;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-primary:hover { background: #e0a832; transform: translateY(-1px); }
+    .btn-secondary {
+      background: rgba(255,255,255,0.08); color: var(--white); font-weight: 600; font-size: 0.95rem;
+      padding: 0.8rem 1.8rem; border-radius: 8px; text-decoration: none; border: 1px solid rgba(255,255,255,0.15);
+      transition: background 0.2s;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.14); }
+
+    /* ââ Stats bar ââ */
+    .stats-bar {
+      background: var(--white); border-bottom: 1px solid var(--border);
+      padding: 1.5rem 2rem;
+    }
+    .stats-inner { max-width: 900px; margin: 0 auto; display: flex; gap: 0; flex-wrap: wrap; }
+    .stat {
+      flex: 1; min-width: 160px; text-align: center; padding: 0.5rem 1rem;
+      border-right: 1px solid var(--border);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num { font-size: 1.9rem; font-weight: 800; color: var(--green); }
+    .stat-label { font-size: 0.8rem; color: var(--muted); font-weight: 500; margin-top: 2px; }
+
+    /* ââ Sections ââ */
+    section { padding: 5rem 2rem; }
+    .section-inner { max-width: 900px; margin: 0 auto; }
+    .section-tag { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--green); margin-bottom: 0.75rem; }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; margin-bottom: 1rem; color: var(--dark); }
+    .section-lead { font-size: 1.1rem; color: var(--muted); max-width: 660px; margin-bottom: 3rem; line-height: 1.75; }
+
+    /* ââ Problem cards ââ */
+    .problem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+    .prob-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: 12px;
+      padding: 1.75rem; transition: box-shadow 0.2s;
+    }
+    .prob-card:hover { box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+    .prob-icon {
+      width: 48px; height: 48px; border-radius: 10px; margin-bottom: 1rem;
+      display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
+    }
+    .prob-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--dark); }
+    .prob-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.65; }
+
+    /* ââ Quote block ââ */
+    .quote-block {
+      background: var(--dark); color: var(--white); border-radius: 16px;
+      padding: 3rem; margin: 3rem 0; position: relative; overflow: hidden;
+    }
+    .quote-block::before {
+      content: '"'; position: absolute; top: -0.5rem; left: 1.5rem;
+      font-size: 8rem; color: var(--gold); opacity: 0.15; font-family: Georgia, serif; line-height: 1;
+    }
+    .quote-text { font-size: 1.25rem; font-style: italic; line-height: 1.7; margin-bottom: 1.25rem; position: relative; z-index: 1; }
+    .quote-attr { font-size: 0.85rem; color: var(--gold); font-weight: 600; }
+
+    /* ââ How section teaser ââ */
+    .how-teaser {
+      background: var(--green-light); border: 1px solid #b7ddc9; border-radius: 16px;
+      padding: 2.5rem; display: flex; gap: 2rem; align-items: center; flex-wrap: wrap;
+    }
+    .how-teaser-text { flex: 1; min-width: 260px; }
+    .how-teaser h3 { font-size: 1.25rem; font-weight: 700; color: var(--green); margin-bottom: 0.5rem; }
+    .how-teaser p { font-size: 0.95rem; color: var(--mid); line-height: 1.65; }
+    .how-teaser .btn-primary { white-space: nowrap; }
+
+    /* ââ Footer ââ */
+    footer {
+      background: var(--dark); color: #64748b; padding: 2rem;
+      text-align: center; font-size: 0.85rem; border-top: 3px solid var(--gold);
+    }
+    footer a { color: var(--gold); text-decoration: none; }
+  </style>
+</head>
+
+<body>
+
+<nav>
+  <a class="nav-brand" href="index.html">
+    <div class="nav-logo">R</div>
+    <span class="nav-name">Roots<span>ID</span></span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html" class="active">The Problem</a>
+    <a href="how-it-works.html">How It Works</a>
+    <a href="identification.html" class="nav-cta">Register a Person</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Active Crisis Response Â· South Jamaica</div>
+    <h1>When the storm takes everything,<br/><span>identity shouldn't be next.</span></h1>
+    <p class="hero-sub">
+      Hurricane Melissa destroyed homes, records, and passports across South Jamaica. RootsID is a
+      community-backed identity recovery platform helping survivors prove they exist so they can
+      access aid, healthcare, and legal protections.
+    </p>
+    <div class="hero-actions">
+      <a href="identification.html" class="btn-primary">Register a Survivor</a>
+      <a href="how-it-works.html" class="btn-secondary">How it works â</a>
+    </div>
+  </div>
+</div>
+
+<!-- Stats bar -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat">
+      <div class="stat-num">12,000+</div>
+      <div class="stat-label">Estimated documents lost</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">4</div>
+      <div class="stat-label">Parishes affected</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3 mo.</div>
+      <div clas="stat-label">Avg. time to replace w/o system</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">0</div>
+      <div class="stat-label">Cost to survivors</div>
+    </div>
+  </div>
+</div>
+
+<!-- The Problem -->
+<section>
+  <div class="section-inner">
+    <div class="section-tag">The Crisis</div>
+    <h2>Documentation loss is a silent second disaster</h2>
+    <p class="section-lead">
+      The immediate destruction from Hurricane Melissa is visible. The documentation crisis is not â
+      but it will affect survivors for years unless addressed now.
+    </p>
+
+    <div class="problem-grid">
+      <div class="prob-card">
+        <div class="prob-icon" style="background:#fef3c7;">ð>/div>
+        <h3>Passports &amp; Birth Certificates Destroyed</h3>
+        <p>Flood waters and structural collapse swept away physical documents stored in homes. For many families, generations of paperwork are simply gone.</p>
+      </div>
+      <div class="prob-card">
+        <div class="prob-icon" style="background:#fee2e2;">ð¥</div>
+        <h3>No Documents, No Aid</h3>
+        <p>Government assistance programs, bank accounts, insurance claims, and medical systems all require identification. Without it, survivors are locked out of recovery resources.</p>
+      </div>
+      <div class="prob-card">
+        <div class="prob-icon" style="background:#ede9fe;">ð¶</div>
+        <h3>Children Who Can't Prove They Were Born</h3>
+        <p>Undocumented children cannot enrol in school, access healthcare, or eventually work legally. The storm's documentation gap will follow them into adulthood.</p>
+      </div>
+      <div class="prob-card">
+        <div class="prob-icon" style="background:#dcfce7;">ðï¸</div>
+        <h3>The Replacement Path Is Long</h3>
+        <p>Without a system, survivors must individually navigate multiple agencies â the RGD, PICA, Ministry of Health â often requiring documents to get documents.</p>
+      </div>
+      <div class="prob-card">
+        <div class="prob-icon" style="background:#e0f2fe;">ð¡</div>
+        <h3>Records Scattered Across Systems</h3>
+        <p>Hospital birth logs, church baptism records, school enrollment files, and employer records all hold fragments of a person's identity â but no one has connected them.</p>
+      </div>
+      <div class="prob-card">
+        <div class="prob-icon" style="background:#fff7ed;">â ï¸</div>
+        <h3>Fraud Risk Without Structure</h3>
+        <p>Without a managed intake system, emergency identity claims become vulnerable to fraud â undermining both individual cases and government trust in the process.</p>
+      </div>
+    </div>
+
+    <div class="quote-block">
+      <div class="quote-text">
+        "My whole family lost everything. We know who we are. We know where we were born.
+        But without a piece of paper, nobody believes us."
+      </div>
+      <div class="quote-attr">â South Jamaica community member, April 2026</div>
+    </div>
+
+    <!-- Teaser to How It Works -->
+    <div class="how-teaser">
+      <div class="how-teaser-text">
+        <h3>There is a solution.</h3>
+        <p>RootsID aggregates evidence from multiple sources â hospitals, churches, schools, employers, and community witnesses â into a structured case file that official authorities can act on. All data stays under Jamaican government control.</p>
+      </div>
+      <a href="how-it-works.html" class="btn-primary">See how it works â</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>RootsID Â· Jamaica Identity Recovery Initiative Â· Built by volunteer engineers Â·
+    <a href="mailto:lowell.stern@gmail.com">lowell.stern@gmail.com</a>
+  </p>
+  <p style="margin-top:0.5rem;">In partnership with RGD Jamaica Â· ODPEM Â· Jamaica Red Cross Â· NetHope</p>
+</footer>
+
+</body>
+</html>
